@@ -163,6 +163,3 @@ Este projeto foi desenvolvido como prática de React + TypeScript, simulando um 
 Pedro Silva
 
 Estudante de Engenharia de Software e Desenvolvedor Fullstack JavaScript.
-
-GitHub:
-https://github.com/seu-usuario
