@@ -9,7 +9,7 @@ A aplicação permite criar, editar, atualizar e excluir tarefas, organizando-as
 Adicione aqui o link da aplicação quando estiver publicada:
 
 ```txt
-https://seu-link.vercel.app
+https://task-manager21.vercel.app/
 ```
 
 ---
