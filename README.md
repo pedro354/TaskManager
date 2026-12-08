@@ -1,165 +1,248 @@
-# 🚀 React Kanban
+# React Kanban
 
-Um gerenciador de tarefas inspirado na metodologia Kanban, desenvolvido com React e TypeScript.
+Um gerenciador de tarefas desenvolvido com **React e TypeScript**, inspirado na metodologia Kanban.
 
-A aplicação permite criar, editar, atualizar e excluir tarefas, organizando-as em colunas de acordo com seu status atual. O projeto foi desenvolvido com foco em boas práticas de desenvolvimento Frontend, gerenciamento de estado global e integração com APIs REST.
+O projeto permite organizar atividades em um quadro visual com três etapas: **Para fazer, Em progresso e Concluído**. Com uma interface responsiva e recursos de Drag & Drop, é possível acompanhar o andamento das tarefas e gerenciar prioridades de maneira simples e intuitiva.
 
-## 🌐 Demonstração
-
-Adicione aqui o link da aplicação quando estiver publicada:
-
-```txt
-https://task-manager21.vercel.app/
-```
+🔗 **[Acessar aplicação](https://task-manager21.vercel.app/)**
 
 ---
 
-## 📸 Preview
+## Funcionalidades
 
-Adicione screenshots da aplicação aqui.
-
----
-
-## ✨ Funcionalidades
-
-* ✅ Criar tarefas
-* ✅ Editar tarefas
-* ✅ Excluir tarefas
-* ✅ Alterar status das tarefas
-* ✅ Organizar tarefas por colunas
-* ✅ Controle de prioridades
-* ✅ Validação de formulários
-* ✅ Integração com API REST
-* ✅ Atualização dinâmica da interface
+- **Gerenciamento de tarefas:** criação, edição e exclusão de atividades.
+- **Quadro Kanban:** organização das tarefas em três colunas conforme o status.
+- **Drag & Drop:** movimentação de tarefas entre as colunas arrastando os cards.
+- **Prioridades:** classificação das tarefas em baixa, média e alta.
+- **Atualização de status:** alteração do progresso diretamente pelo card.
+- **Validação de formulários:** validação dos dados utilizando Zod.
+- **Indicadores:** visualização de estatísticas sobre as tarefas.
+- **Layout responsivo:** interface adaptada para diferentes tamanhos de tela.
+- **Persistência de dados:** integração com API REST e alternativa de armazenamento local.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias
 
 ### Frontend
 
-* React
-* TypeScript
-* Vite
-* Context API
-* Custom Hooks
-* Radix UI
-* Radix Themes
-* React Icons
-* Zod
+| Tecnologia | Aplicação |
+|---|---|
+| React 19 | Construção da interface |
+| TypeScript | Tipagem estática |
+| Vite | Ambiente de desenvolvimento e build |
+| Radix Themes | Componentes e elementos visuais |
+| Radix Icons | Biblioteca de ícones |
+| CSS | Estilização e responsividade |
 
-### Comunicação
+### Gerenciamento e funcionalidades
 
-* Fetch API
+| Tecnologia | Aplicação |
+|---|---|
+| Context API | Compartilhamento do estado das tarefas |
+| Custom Hooks | Encapsulamento e reutilização de lógica |
+| dnd-kit | Implementação do Drag & Drop |
+| Zod | Validação de dados |
+| Fetch API | Comunicação com a API REST |
+| LocalStorage | Armazenamento alternativo local |
 
-### Backend (Mock API)
+### Backend
 
-* JSON Server
+- JSON Server: API REST utilizada no ambiente de desenvolvimento.
 
 ---
 
-## 📂 Estrutura do Projeto
+## Arquitetura do projeto
 
-```bash
+A aplicação utiliza uma organização baseada em componentes, contextos, hooks, entidades e serviços.
+
+```text
 src/
 │
+├── assets/
+│   └── icon.png
+│
 ├── components/
-│   ├── CreateTaskForm
-│   ├── EditTaskForm
-│   ├── TaskBoard
-│   └── TaskCard
+│   ├── CreateTaskForm.tsx
+│   ├── EditTaskForm.tsx
+│   ├── DroppableColumn.tsx
+│   ├── KanbanStats.tsx
+│   ├── TaskBoard.tsx
+│   └── TaskCard.tsx
 │
 ├── contexts/
-│   ├── TasksContext
-│   └── TasksContextProvider
-│
-├── hooks/
-│   └── useTasks
-│
-├── services/
-│   └── api
+│   ├── TasksContext.ts
+│   └── TasksContextProvider.tsx
 │
 ├── entities/
-│   └── Task
+│   └── Task.ts
 │
-└── App.tsx
+├── hooks/
+│   └── useTasks.ts
+│
+├── services/
+│   └── api.ts
+│
+├── App.tsx
+├── index.css
+└── main.tsx
 ```
+
+### Organização das responsabilidades
+
+- **Components:** elementos visuais e funcionalidades da aplicação.
+- **Contexts:** gerenciamento e compartilhamento do estado global.
+- **Hooks:** acesso e reutilização da lógica de estado.
+- **Entities:** definição das estruturas e tipos de dados.
+- **Services:** comunicação com a API e persistência alternativa.
 
 ---
 
-## 📋 Modelo da Tarefa
+## Modelo de dados
 
-```ts
-interface Task {
-  id: number
+As tarefas são representadas pela seguinte interface TypeScript:
+
+```typescript
+export type TaskPriority = "low" | "medium" | "high"
+
+export type TaskStatus = "todo" | "doing" | "done"
+
+export interface Task {
+  id: string
   title: string
   description: string
-  status: "todo" | "doing" | "done"
-  priority: "low" | "medium" | "high"
+  status: TaskStatus
+  priority: TaskPriority
+  createdAt: string
+  updatedAt?: string
 }
 ```
 
+### Status
+
+| Status | Descrição |
+|---|---|
+| `todo` | Tarefa a fazer |
+| `doing` | Tarefa em progresso |
+| `done` | Tarefa concluída |
+
+### Prioridades
+
+| Prioridade | Descrição |
+|---|---|
+| `low` | Baixa |
+| `medium` | Média |
+| `high` | Alta |
+
 ---
 
-## 🚀 Executando o Projeto
+## Executando o projeto
 
-### Clone o repositório
+### Pré-requisitos
+
+- Node.js
+- npm
+- Git
+
+### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/seu-usuario/react-kanban.git
+git clone https://github.com/pedro354/TaskManager.git
 ```
 
-### Entre na pasta
+### 2. Acesse a pasta
 
 ```bash
-cd react-kanban
+cd TaskManager
 ```
 
-### Instale as dependências
+### 3. Instale as dependências
 
 ```bash
 npm install
 ```
 
-### Execute o frontend
+### 4. Configure a variável de ambiente
+
+Crie um arquivo `.env.local` na raiz do projeto:
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+Essa variável define o endereço utilizado pelo frontend para consumir a API.
+
+### 5. Inicie a API
+
+Em um terminal:
+
+```bash
+npm run json-server
+```
+
+### 6. Inicie a aplicação
+
+Em outro terminal:
 
 ```bash
 npm run dev
 ```
 
-### Execute a API mockada
+A aplicação estará disponível no endereço informado pelo Vite, normalmente:
 
-```bash
-npx json-server db.json --port 3000
+```text
+http://localhost:5173
 ```
 
 ---
 
-## 📚 Conceitos Praticados
+## Scripts disponíveis
 
-Durante o desenvolvimento deste projeto foram aplicados conceitos importantes do ecossistema React:
-
-* Componentização
-* Context API
-* Custom Hooks
-* Tipagem com TypeScript
-* Manipulação de Formulários
-* Validação com Zod
-* Consumo de APIs REST
-* Operações CRUD
-* Organização de código em camadas
-* Gerenciamento de Estado
+| Comando | Descrição |
+|---|---|
+| `npm run dev` | Inicia o ambiente de desenvolvimento |
+| `npm run build` | Executa a verificação TypeScript e gera o build |
+| `npm run preview` | Executa uma prévia do build |
+| `npm run lint` | Executa a análise estática com ESLint |
+| `npm run json-server` | Inicia a API JSON Server |
 
 ---
 
-## 🎯 Objetivo
+## Conceitos aplicados
 
-Este projeto foi desenvolvido como prática de React + TypeScript, simulando um fluxo real de gerenciamento de tarefas e reforçando conceitos fundamentais utilizados em aplicações modernas.
+Durante o desenvolvimento foram trabalhados conceitos importantes do ecossistema React e do desenvolvimento frontend:
+
+- Componentização e reutilização de código.
+- Gerenciamento de estado com Context API.
+- Desenvolvimento de Custom Hooks.
+- Tipagem estática com TypeScript.
+- Consumo e integração com APIs REST.
+- Operações CRUD.
+- Validação de formulários.
+- Manipulação de eventos.
+- Drag & Drop com dnd-kit.
+- Organização de responsabilidades.
+- Design responsivo.
 
 ---
 
-## 👨‍💻 Autor
+## Objetivo do projeto
 
-Pedro Silva
+O React Kanban foi desenvolvido como projeto prático de evolução no desenvolvimento frontend, consolidando conhecimentos em React, TypeScript, gerenciamento de estado e integração com APIs REST.
 
-Estudante de Engenharia de Software e Desenvolvedor Fullstack JavaScript.
+Mais do que implementar operações CRUD, o objetivo foi construir uma aplicação funcional, organizada e com uma experiência de utilização consistente.
+
+---
+
+## Autor
+
+**Pedro Silva**
+
+Estudante de Engenharia de Software e desenvolvedor Fullstack JavaScript.
+
+- GitHub: [@pedro354](https://github.com/pedro354)
+- LinkedIn: [Pedro Silva](https://www.linkedin.com/in/pedrodevjs)
+
+---
+
+**Desenvolvido com React, TypeScript e vontade de construir coisas melhores.**
