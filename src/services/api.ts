@@ -30,7 +30,7 @@ export const tasksServices = {
 
       const newTask = {
         ...attributes,
-        id: Date.now().toString()
+        id: Date.now().toString(),
       };
 
       tasks.push(newTask);
@@ -77,19 +77,22 @@ export const tasksServices = {
       return updatedTask;
     }
   },
-  async deleteTask(id: string): Promise<void> {
-    try {
-      await fetch(`${import.meta.env.VITE_API_URL}/tasks/${id}`, {
-        method: "DELETE",
-      });
-    } catch {
-      const tasks = JSON.parse(
-        localStorage.getItem(TASKS_KEY) ?? "[]",
-      ) as Task[];
+async deleteTask(id: string): Promise<void> {
+  try {
+    await fetch(`${import.meta.env.VITE_API_URL}/tasks/${id}`, {
+      method: "DELETE",
+    });
+  } catch (error) {
+    console.error("Erro ao excluir tarefa pela API:", error);
+  }
 
-      const filteredTasks = tasks.filter((task) => task.id !== id);
+  const tasks = JSON.parse(
+    localStorage.getItem(TASKS_KEY) ?? "[]",
+  ) as Task[];
 
-      localStorage.setItem(TASKS_KEY, JSON.stringify(filteredTasks));
-    }
-  },
+  const filteredTasks = tasks.filter((task) => task.id !== id);
+
+  localStorage.setItem(TASKS_KEY, JSON.stringify(filteredTasks));
+},
+
 };
