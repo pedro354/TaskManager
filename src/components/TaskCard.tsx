@@ -5,7 +5,6 @@ import { EditTaskForm } from "./EditTaskForm"
 import { CalendarIcon, CheckIcon, TrashIcon } from "@radix-ui/react-icons"
 import { useDraggable } from "@dnd-kit/core"
 import {CSS} from '@dnd-kit/utilities';
-import { DragHandleDots2Icon } from "@radix-ui/react-icons"
 interface TaskCardProps {
     task: Task
 }
@@ -75,17 +74,11 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task }) => {
         <Card  className="task-card"
         ref={setNodeRef}
         style={style}
-    
+        {...listeners}
+        {...attributes}
         >
             <Flex className="task-card__header" direction={ "row" } gap={"3"} align={"center"} justify={"between"}>
                 <Heading className="task-card__title" as="h3" size={ "6" } style={ { textDecoration: task.status === "done" ? "line-through" : "none", opacity: task.status === "done" ? 0.6 : 1 } }>{ task.title }</Heading>
-                  <IconButton
-                    variant="ghost"
-                    {...listeners}
-                    {...attributes}
-                        >
-                    <DragHandleDots2Icon />
-                </IconButton>
             </Flex>
 
                 <Badge color={ getPriorityColor(task.priority) } style={ { width: "fit-content" } }>{ getPriorityText(task.priority) }</Badge>
@@ -98,7 +91,11 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task }) => {
                 }
                 </Text>
             <Flex className="task-card__footer" justify="between" align="center" mt="3">
-                <Flex gap={ "2" }>
+                <Flex
+                    gap={ "2" }
+                    onPointerDown={(event) => event.stopPropagation()}
+                    onKeyDown={(event) => event.stopPropagation()}
+                >
                     { //se ele for diferente de done ele renderiza o botão
                         task.status !== "done" &&
                         <Button
@@ -112,7 +109,12 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task }) => {
                         </Button>
                     }
                 </Flex>
-                <Flex className="task-card__actions" gap={"3"} >
+                <Flex
+                    className="task-card__actions"
+                    gap={"3"}
+                    onPointerDown={(event) => event.stopPropagation()}
+                    onKeyDown={(event) => event.stopPropagation()}
+                >
 
                     { task.status !== "done" && (
                         <EditTaskForm task={ task } />
