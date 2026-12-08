@@ -43,7 +43,7 @@ export const CreateTaskForm: React.FC<CreateTaskFormProps> = ({defaultStatus = "
           </Button>
 
             </Dialog.Trigger>
-            <Dialog.Content maxWidth={"40rem"} style={{borderRadius: "16px"}}>
+            <Dialog.Content className="task-dialog" maxWidth={"40rem"} style={{borderRadius: "16px"}}>
                 <Dialog.Title>Nova Tarefa</Dialog.Title>
                 <Dialog.Description size={"2"} mb={"4"}>Adicione novas tarefas ao quadro.</Dialog.Description>
 
@@ -63,8 +63,8 @@ export const CreateTaskForm: React.FC<CreateTaskFormProps> = ({defaultStatus = "
                         <TextArea placeholder="Descreva a tarefa" name="description" id="description" required />
                     </Box>
 
-                    <Flex gap="8">
-                        <Box>
+                    <Flex className="task-form__groups" gap="8">
+                        <Box className="task-form__group">
                             <Text as="div" mb="2">Situação</Text>
                             <RadioGroup.Root name="status" defaultValue={defaultStatus}>
                             <RadioGroup.Item value="todo">
@@ -84,7 +84,7 @@ export const CreateTaskForm: React.FC<CreateTaskFormProps> = ({defaultStatus = "
                             </RadioGroup.Item>
                             </RadioGroup.Root>
                         </Box>
-                        <Box>
+                        <Box className="task-form__group">
                             <Text as="div" mb="2">Prioridade</Text>
                             <RadioGroup.Root name="priority" defaultValue="low">
                             <RadioGroup.Item value="low">

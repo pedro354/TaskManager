@@ -9,26 +9,26 @@ function App() {
   return (
     <TasksContextProvider >
 
-<Flex justify="between" p={"3"} align="center" mb="4">
-  <Flex gap="4" align="center">
+<Flex className="app-shell app-header" justify="between" p={"3"} align="center" mb="4">
+  <Flex className="app-header__brand" gap="4" align="center">
     <Box >
       <img width={"50px"} src={icone}>
       </img>
     </Box>
-    <Box>
-      <Heading size="8">
+    <Box className="app-header__copy">
+      <Heading className="app-header__title" size="8">
         React Kanban
       </Heading>
-            <Text color="gray">
+            <Text className="app-header__subtitle" color="gray">
         Gerenciador de tarefas simples e eficiente
       </Text>
     </Box>
 
       </Flex>
-                <CreateTaskForm/>
+                <Box className="app-header__action"><CreateTaskForm/></Box>
       </Flex>
       <div className="separator"></div>
-    <Box className="boardTasks" my={"4"}>
+    <Box className="app-shell boardTasks" my={"4"}>
       <Heading as="h2" mb={"4"}>Quadro de tarefas</Heading>
       <TaskBoard />
     </Box>

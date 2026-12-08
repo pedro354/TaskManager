@@ -21,8 +21,8 @@ export const TaskBoard: React.FC = () => {
   }
   return (
     <DndContext onDragEnd={ handleDragEnd }>
-      <ScrollArea scrollbars="horizontal">
-        <Grid columns={ "3" } gap={ "4" } minWidth={ "64rem" }>
+      <ScrollArea className="kanban-scroll" scrollbars="horizontal">
+        <Grid className="kanban-grid" columns={ "3" } gap={ "4" }>
           <DroppableColumn id="todo">
             <Card className="kanban-column card-todo">
               <Flex direction={ "column" } gap="4">

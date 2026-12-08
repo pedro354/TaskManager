@@ -1,9 +1,39 @@
-html, body{
-    min-height: 100vh;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-body{
-    height: 100%;
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+.app-shell {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+}
+
+.app-header {
+  flex-wrap: wrap;
+  row-gap: 1rem;
+}
+
+.app-header__brand,
+.app-header__copy {
+  min-width: 0;
+}
+
+.app-header__title,
+.app-header__subtitle {
+  overflow-wrap: anywhere;
+}
+
+.app-header__subtitle {
+  display: block;
 }
 
 .card-todo, .card-doing{
@@ -19,7 +49,119 @@ body{
   border: solid 1px #262626;
 }
 .boardTasks{
-      padding: 15px;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  min-width: 0;
+}
+
+.kanban-scroll {
+  max-width: 100%;
+}
+
+.kanban-grid {
+  min-width: 64rem;
+}
+
+.task-card {
+  min-width: 0;
+}
+
+.task-card__header,
+.task-card__actions {
+  min-width: 0;
+}
+
+.task-card__title,
+.task-card__description,
+.stats-card__label {
+  overflow-wrap: anywhere;
+}
+
+.task-card__title {
+  min-width: 0;
+}
+
+.task-card__footer,
+.task-card__actions,
+.task-form__groups {
+  flex-wrap: wrap;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stats-card,
+.task-form__group {
+  min-width: 0;
+}
+
+.task-dialog {
+  width: min(calc(100vw - 2rem), 40rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+@media (max-width: 1200px) {
+  .kanban-grid {
+    min-width: 58rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .kanban-grid {
+    min-width: 46rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-header {
+    align-items: flex-start;
+  }
+
+  .app-header__brand {
+    flex: 1 1 100%;
+  }
+
+  .app-header__title {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+
+  .app-header__subtitle {
+    font-size: 0.875rem;
+  }
+
+  .app-header__action {
+    width: 100%;
+  }
+
+  .app-header__action button {
+    width: 100%;
+  }
+
+  .kanban-grid {
+    min-width: 52rem;
+  }
+
+  .kanban-column {
+    min-height: 420px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .task-card__title {
+    font-size: 1.125rem;
+  }
+
+  .task-form__group {
+    flex: 1 1 100%;
+  }
 }
 
 .create-task-button {

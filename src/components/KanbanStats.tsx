@@ -43,16 +43,16 @@ const stats = [
   }
 ]
     return (
-        <Grid columns={ "4" } gap={ "4" } my={"6"}>
+        <Grid className="stats-grid" gap={ "4" } my={"6"}>
             {stats.map(stat => (
-            <Card className={stat.className} key={stat.label}>
+            <Card className={`stats-card ${stat.className}`} key={stat.label}>
                 <Flex direction="row" gap={ "4" } align={ "center" }>
                     {stat.icon}
                     <Flex direction={ "column" }>
                         <Text size="7" weight={ "bold" }>
                     {stat.value}                            
                         </Text>
-                        <Text color="gray">
+                        <Text className="stats-card__label" color="gray">
                             {stat.label}
                         </Text>
                     </Flex>
