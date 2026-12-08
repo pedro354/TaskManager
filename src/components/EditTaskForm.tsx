@@ -2,6 +2,7 @@ import z from "zod"
 import type { Task } from "../entities/Task"
 import { useTasks } from "../hooks/useTasks"
 import type { SubmitEventHandler } from "react"
+import { useState } from "react"
 import { Box, Button, Dialog, Flex, IconButton, RadioGroup, Text, TextArea, TextField } from "@radix-ui/themes"
 import { Pencil1Icon } from "@radix-ui/react-icons"
 
@@ -21,6 +22,7 @@ interface EditTaskFormProps {
 
 export const EditTaskForm: React.FC<EditTaskFormProps> = ({ task }) => {
     const { updateTask } = useTasks()
+    const [open, setOpen] = useState(false)
 
     const handleSubmit: SubmitEventHandler<HTMLFormElement> = async (ev) => {
         ev.preventDefault()
@@ -40,10 +42,11 @@ export const EditTaskForm: React.FC<EditTaskFormProps> = ({ task }) => {
         })
 
         await updateTask(task.id, {...taskData, updatedAt: new Date().toISOString()})
+        setOpen(false)
     }
 
     return (
-        <Dialog.Root>
+        <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger >
 <IconButton size="3"variant="ghost">
   <Pencil1Icon />

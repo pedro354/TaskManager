@@ -1,6 +1,7 @@
 import { PlusIcon } from "@radix-ui/react-icons"
 import { Badge, Box, Button, Dialog, Flex, RadioGroup, Text, TextArea, TextField } from "@radix-ui/themes"
 import type { SubmitEventHandler } from "react"
+import { useState } from "react"
 import {z} from "zod"
 import { useTasks } from "../hooks/useTasks"
 
@@ -18,25 +19,27 @@ interface CreateTaskFormProps {
 
 export const CreateTaskForm: React.FC<CreateTaskFormProps> = ({defaultStatus = "todo", buttonText = "Nova tarefa"}) => {
     const {createTask} = useTasks()
+    const [open, setOpen] = useState(false)
     const handleSubmit: SubmitEventHandler<HTMLFormElement> = async (ev) => {
         ev.preventDefault()
-        const formData = new FormData(ev.currentTarget)
+        const form = ev.currentTarget
+        const formData = new FormData(form)
         
         const title = formData.get("title")
         const description = formData.get("description")
         const status = formData.get("status")
         const priority = formData.get("priority")
-
-        ev.currentTarget.reset()
         
         const taskData = CreateTaskSchema.parse({title, description, status, priority})
         await createTask({
             ...taskData, 
             createdAt: new Date().toISOString()
         })
+        form.reset()
+        setOpen(false)
     }
     return (
-        <Dialog.Root>
+        <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger>
           <Button color={"violet"}>
             <PlusIcon /> {buttonText}
